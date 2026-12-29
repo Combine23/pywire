@@ -23,10 +23,19 @@ Each chip is a **2.25 x 2.25 world-unit square** (45 x 45 .smd units at `SetMode
 
 ## Installation
 
+### Windows
 ```
 1. Clone or copy this repo
 2. Run INSTALL.bat (or install.ps1) — it finds Garry's Mod and copies `addon/` into `GarrysMod/garrysmod/addons/pywire`
 3. Run START_BRIDGE.bat — starts the local CPython runtime
+4. Launch Garry's Mod
+```
+
+### macOS / Linux
+```
+1. Clone or copy this repo
+2. Run `./run_install.sh` (or `bash install.sh`) — it finds Garry's Mod and copies `addon/` into `<garrysmod>/addons/pywire`
+3. Start the bridge (see `PyWire_2.0/bridge/` — the Windows START_BRIDGE.bat has no Unix equivalent yet)
 4. Launch Garry's Mod
 ```
 
@@ -87,6 +96,45 @@ addon/
 ```
 
 **Python side** (local machine, not in-game): `PyWire_2.0/bridge/pywire_bridge.py` — a bounded CPython worker (AST validator, 150k instruction budget, subprocess for foreign calls). The game talks to it through `data/pywire_bridge/{inbox,outbox,heartbeat.json}`.
+
+## Gallery
+
+### Architecture
+![PyWire Core 2.0 architecture](docs/architecture.svg)
+
+### Four chip silhouettes
+![Four chip silhouettes](docs/silhouettes.svg)
+
+> **How to add screenshots**: capture a screenshot inside Garry's Mod (e.g., the Q-menu tab, the chip, or a running example). Save it as `.png` into `docs/` (e.g., `docs/screenshot-qmenu.png`), then add it to a gallery subsection with standard Markdown image syntax:
+>
+> ```markdown
+> ![Screenshot: Q-menu](docs/screenshot-qmenu.png)
+> ```
+>
+> The gallery section accepts any `.png`/`.jpg`/`.svg` in `docs/`. The two SVG illustrations above are generated programmatically and committed to the repo; real in-game screenshots require running the game and adding them manually.
+
+## FAQ
+
+**Why does the picker execute inline code, not the `.py` files in `examples/`?**
+The in-game picker runs single self-contained programs (Lua-embedded). The `.py` files in `examples/` are standalone reference files — used by the pytest suite (`tests/`) and for bridge smoke-testing. To add a new example: write the `.py`, verify via bridge, then mirror the code inline in `autorun.lua` — see `CONTRIBUTING.md`.
+
+**Why do all 4 variants have the same 45 x 45 footprint?**
+All variants use the uniform `SetModelScale(2.25/45)` in `init.lua`. Keeping the footprint consistent means the same physics body size and spawn offset work in-game regardless of silhouette. Heights, board placement and tower fins differ — so the silhouettes read visually distinct.
+
+**Why is there no Workshop model?**
+Per the project brief: the model is hand-crafted (4 distinct silhouettes generated via `build_variants_v2.py`), not imported from Workshop. The four silhouettes are generated from a single build script, not from a Workshop download.
+
+**Why is the chip limit 24 per player?**
+Hardcoded in `cl_spawnmenu.lua` (`pywire_chips` limit, `MAX_CHIPS_PER_PLAYER`). Multiplayer is multi-player with server opt-in and superadmin only.
+
+**How do I verify changes without opening the game?**
+- `python scripts/verify_addon.py` — brace/bracket balance + EXAMPLES parseability
+- `python scripts/verify_structure.py` — .mdl files, materials, resource.AddFile registration
+- `python tests/run_smoke.py` — AST parse + bridge execute for every example
+- `python -m pytest tests/` — when pytest is available (CI runs this)
+
+**Why does `python -m pytest tests/` skip bridge tests in CI?**
+The bridge (`PyWire_2.0/bridge/`) lives outside this repo (it's the local CPython worker). In CI only the repo is checked out, so `pywire_bridge` is unavailable and `test_example_bridge_execute` tests skip gracefully. `test_example_parses` always runs.
 
 ## Requirements
 

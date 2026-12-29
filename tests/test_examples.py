@@ -1,7 +1,8 @@
-"""PyWire Core 2.0 — smoke tests for the 12 examples in examples/.
+"""PyWire Core 2.0 — smoke tests for the 13 examples in examples/.
 
 Run via `pytest tests/` (requires pytest, e.g. via `pip install pytest`).
-For local verification without pytest, use `python tests/run_smoke.py`.
+Bridge tests are skipped gracefully when PyWire_2.0/bridge is not available
+(e.g. in CI where only the repo is checked out) — they still run locally.
 """
 import ast
 import sys
@@ -10,14 +11,14 @@ from pathlib import Path
 import pytest
 
 REPO = Path(__file__).resolve().parent.parent
-BRIDGE = REPO.parent / "PyWire_2.0" / "bridge"
-sys.path.insert(0, str(BRIDGE))
-
-import pywire_bridge  # noqa: E402
+BRIDGE_DIR = REPO.parent / "PyWire_2.0" / "bridge"
+if BRIDGE_DIR.exists():
+    sys.path.insert(0, str(BRIDGE_DIR))
 
 EXAMPLES = [
     "core_showcase.py",
     "counter.py",
+    "composition.py",
     "custom_wire_ports.py",
     "egp_dashboard.py",
     "linked_target.py",
@@ -45,6 +46,10 @@ def test_example_parses(name):
 @pytest.mark.parametrize("name", EXAMPLES)
 def test_example_bridge_execute(name):
     """Every example must execute via the bridge with ok=True."""
+    try:
+        import pywire_bridge  # noqa: E402
+    except ImportError as e:
+        pytest.skip(f"pywire_bridge not available ({e}); install PyWire_2.0 runtime locally")
     src = example_path(name).read_text(encoding="utf-8")
     out = pywire_bridge.execute({"source": src, "first": True})
     assert out.get("ok") is True, f"{name}: error={out.get('error')} logs={out.get('logs')}"
