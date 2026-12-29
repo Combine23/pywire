@@ -17,6 +17,8 @@ PyWire 2.0 turns Garry's Mod into an interactive Python lab: the Python code run
 
 All four variants share the same 45 x 45 footprint (2.25 x 2.25 world units at `SetModelScale(2.25/45)`) but have genuinely different silhouettes — different heights, board placement and tower fins — and different physics collision heights.
 
+![Four chip silhouettes](docs/silhouettes.svg)
+
 Each chip is a **2.25 x 2.25 world-unit square** (45 x 45 .smd units at `SetModelScale(2.25/45)`). Spawns at the cursor with a physics body (`SOLID_VPHYSICS`, mass 15).
 
 ## Installation
@@ -41,7 +43,9 @@ A portable CPython runtime (Python 3.12) ships inside `PyWire_2.0/runtime/`. If 
 
 ## Examples
 
-12 Python files in `examples/`, 14 wired into the editor picker (`addon/lua/autorun/pywire.lua`) — 8 inline + 6 appended via `table.insert`:
+13 Python files in `examples/`, 15 wired into the editor picker (`addon/lua/autorun/pywire.lua`) — 9 inline + 6 appended via `table.insert`:
+
+**How they are wired.** The `examples/*.py` files in this repository are standalone reference files. They are **not** loaded from disk by the game — the in-game picker executes the `code = [=[...]=]` inline block embedded in `addon/lua/autorun/pywire.lua` (for in-game single-file simplicity). The `.py` files are used by the pytest suite (`tests/`) and for bridge smoke-testing. To add an example: write the `.py` (verify via bridge) and mirror the same code inline in `autorun.lua` — see `CONTRIBUTING.md`.
 
 | Example | What it does |
 |---------|--------------|
@@ -53,6 +57,7 @@ A portable CPython runtime (Python 3.12) ships inside `PyWire_2.0/runtime/`. If 
 | Notification banner (pulse) | pulser banner above EGP |
 | Chip showcase (4 silhouettes) | 4 holograms, one per silhouette — for visual check |
 | Variant picker (selection) | 4 silhouettes, A port cycles selection, output Selection/Variant |
+| Composition (showcase + select) | B toggles showcase/select mode, A cycles selection in select mode, outputs Mode/Selection/Variant |
 | Core 2.0 / Holograms + EGP | holograms + 2D EGP panel + 4 wire ports |
 | Rubik's cube 3x3 | rotating holographic 3x3 cube |
 | Custom Wire ports | custom A/B/C/D ports with logging |
@@ -61,6 +66,8 @@ A portable CPython runtime (Python 3.12) ships inside `PyWire_2.0/runtime/`. If 
 | EGP dashboard | 512x512 EGP dashboard |
 
 ## Architecture
+
+![PyWire Core 2.0 architecture](docs/architecture.svg)
 
 ```
 addon/

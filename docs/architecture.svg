@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" role="img" aria-label="PyWire Core 2.0 architecture diagram">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0a0a14"/>
+      <stop offset="100%" stop-color="#0f1424"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#3ddcff"/>
+      <stop offset="100%" stop-color="#00b8d4"/>
+    </linearGradient>
+    <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#161c32"/>
+      <stop offset="100%" stop-color="#101426"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="2.5" result="blurred"/>
+      <feMerge><feMergeNode in="blurred"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="620" fill="url(#bg)"/>
+
+  <text x="600" y="38" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="28" font-weight="700" fill="#e8ecf4">PyWire Core 2.0</text>
+  <text x="600" y="62" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#8a94a8">architecture · Python runtime → Bridge → In-game Lua → Q-menu / Editor</text>
+
+  <!-- left: Python runtime + Bridge -->
+  <rect x="40" y="100" width="280" height="180" rx="10" fill="url(#panel)" stroke="#3ddcff" stroke-width="1.5" filter="url(#glow)"/>
+  <text x="180" y="132" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#3ddcff">CPython 3.12</text>
+  <text x="180" y="155" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#b8c2d4">PyWire_2.0/runtime</text>
+  <text x="180" y="180" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="11" fill="#7a849a">python.exe</text>
+  <text x="180" y="210" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="11" fill="#7a849a">PyWire_2.0/bridge/</text>
+  <text x="180" y="232" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="11" fill="#7a849a">pywire_bridge.py</text>
+  <text x="180" y="258" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#9aa4b8">AST validator</text>
+  <text x="180" y="276" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#9aa4b8">150k instruction budget</text>
+
+  <!-- right: in-game Lua -->
+  <rect x="840" y="100" width="320" height="180" rx="10" fill="url(#panel)" stroke="#3ddcff" stroke-width="1.5" filter="url(#glow)"/>
+  <text x="1000" y="132" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#3ddcff">In-game Lua</text>
+  <text x="1000" y="155" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#b8c2d4">addon/lua/</text>
+  <text x="1000" y="180" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="11" fill="#7a849a">autorun/pywire.lua</text>
+  <text x="1000" y="202" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="11" fill="#7a849a">entities/pywire_chip/</text>
+  <text x="1000" y="224" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="11" fill="#7a849a">pywire/sv_engine.lua</text>
+  <text x="1000" y="246" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="11" fill="#7a849a">pywire/cl_editor.lua</text>
+  <text x="1000" y="266" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="11" fill="#7a849a">pywire/cl_spawnmenu.lua</text>
+
+  <!-- bottom: Q-menu / Editor -->
+  <rect x="40" y="330" width="1120" height="80" rx="10" fill="url(#panel)" stroke="#f5a623" stroke-width="1.5"/>
+  <text x="600" y="362" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#f5a623">Q-menu + Editor (client)</text>
+  <text x="600" y="388" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#b8c2d4">Python tab · 4 variant cards · EXAMPLES picker · DELETE chip button</text>
+
+  <!-- bottom: 4 chip variants -->
+  <text x="600" y="440" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#e8ecf4">4 chip variants — 1 chassis family, 4 silhouettes</text>
+
+  <rect x="80"  y="460" width="230" height="110" rx="8" fill="#0f1424" stroke="#3ddcff" stroke-width="1.4"/>
+  <text x="195" y="482" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#3ddcff">CYAN CORE</text>
+  <rect x="170" y="496" width="50" height="44" rx="3" fill="#1e4d6b" stroke="#3ddcff" stroke-width="1.2"/>
+  <text x="195" y="556" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="10" fill="#7a849a">standard · z=6.2</text>
+
+  <rect x="340" y="460" width="230" height="110" rx="8" fill="#0f1424" stroke="#f5a623" stroke-width="1.4"/>
+  <text x="455" y="482" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#f5a623">AMBER VAULT</text>
+  <rect x="405" y="496" width="100" height="26" rx="3" fill="#7a3e0e" stroke="#f5a623" stroke-width="1.2"/>
+  <text x="455" y="556" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="10" fill="#7a849a">low · z=3.55</text>
+
+  <rect x="600" y="460" width="230" height="110" rx="8" fill="#0f1424" stroke="#ffe14d" stroke-width="1.4"/>
+  <text x="715" y="482" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffe14d">GOLD EDGE</text>
+  <rect x="640" y="496" width="150" height="18" rx="2" fill="#5a4a1a" stroke="#ffe14d" stroke-width="1.2"/>
+  <text x="715" y="556" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="10" fill="#7a849a">thin plaque · z=2.85</text>
+
+  <rect x="860" y="460" width="230" height="110" rx="8" fill="#0f1424" stroke="#e8ecf4" stroke-width="1.4"/>
+  <text x="975" y="482" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#e8ecf4">SILVER WHITE</text>
+  <rect x="940" y="496" width="80" height="56" rx="3" fill="#2e3542" stroke="#e8ecf4" stroke-width="1.2"/>
+  <text x="975" y="556" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="10" fill="#7a849a">tall tower · z=8.2</text>
+
+  <!-- arrows -->
+  <g stroke="#3ddcff" stroke-width="2" fill="none" marker-end="url(#arrow)">
+    <path d="M 320 195 L 838 195" />
+  </g>
+  <polygon points="838,195 826,189 826,201" fill="#3ddcff"/>
+  <g stroke="#3ddcff" stroke-width="2" fill="none">
+    <path d="M 180 280 L 180 322 M 1000 280 L 1000 322" />
+  </g>
+  <text x="180" y="316" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#3ddcff">egg IPC</text>
+  <text x="1000" y="316" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#3ddcff">game→python</text>
+
+  <!-- IPC path label -->
+  <text x="600" y="200" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="11" fill="#8a94a8">data/pywire_bridge/{inbox,outbox,heartbeat.json}</text>
+
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#3ddcff"/>
+    </marker>
+  </defs>
+</svg>

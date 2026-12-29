@@ -1,0 +1,26 @@
+name: Verify
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+
+jobs:
+  verify:
+    name: Verify PyWire addon
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run verify_addon.py
+        run: python scripts/verify_addon.py
+
+      - name: Run verify_structure.py
+        run: python scripts/verify_structure.py

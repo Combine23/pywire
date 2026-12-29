@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 540" role="img" aria-label="PyWire Core 2.0 — 4 chip silhouettes">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0a0a14"/>
+      <stop offset="100%" stop-color="#0f1424"/>
+    </linearGradient>
+    <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#161c32"/>
+      <stop offset="100%" stop-color="#101426"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="540" fill="url(#bg)"/>
+
+  <text x="600" y="38" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="26" font-weight="700" fill="#e8ecf4">4 chip silhouettes</text>
+  <text x="600" y="58" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#8a94a8">same 45x45 footprint · different silhouettes · different z-heights</text>
+
+  <!-- v1 CYAN CORE -->
+  <rect x="60" y="90" width="240" height="400" rx="10" fill="url(#panel)" stroke="#3ddcff" stroke-width="1.5"/>
+  <text x="180" y="118" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#3ddcff">CYAN CORE</text>
+  <rect x="120" y="135" width="120" height="220" fill="#1e4d6b" stroke="#3ddcff" stroke-width="2"/>
+  <rect x="120" y="135" width="120" height="12" fill="#3ddcff" opacity="0.4"/>
+  <text x="180" y="260" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#b8c2d4">standard chip</text>
+  <text x="180" y="395" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="12" fill="#7a849a">z = 6.2 (collision)</text>
+  <text x="180" y="415" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#7a849a">6.2 / 6.2</text>
+
+  <!-- v2 AMBER VAULT -->
+  <rect x="330" y="90" width="240" height="400" rx="10" fill="url(#panel)" stroke="#f5a623" stroke-width="1.5"/>
+  <text x="450" y="118" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#f5a623">AMBER VAULT</text>
+  <rect x="106" y="135" width="120" height="130" fill="#7a3e0e" stroke="#f5a623" stroke-width="2" transform="translate(0,90)"/>
+  <rect x="106" y="135" width="120" height="12" fill="#f5a623" opacity="0.4" transform="translate(0,90)"/>
+  <text x="450" y="260" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#b8c2d4">low, wide vault</text>
+  <text x="450" y="395" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="12" fill="#7a849a">z = 3.55 (collision)</text>
+  <text x="450" y="415" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#7a849a">3.55 / 3.55</text>
+
+  <!-- v3 GOLD EDGE -->
+  <rect x="600" y="90" width="240" height="400" rx="10" fill="url(#panel)" stroke="#ffe14d" stroke-width="1.5"/>
+  <text x="720" y="118" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#ffe14d">GOLD EDGE</text>
+  <rect x="610" y="165" width="120" height="60" fill="#5a4a1a" stroke="#ffe14d" stroke-width="2"/>
+  <rect x="610" y="165" width="120" height="10" fill="#ffe14d" opacity="0.4"/>
+  <text x="720" y="260" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#b8c2d4">thin plaque</text>
+  <text x="720" y="395" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="12" fill="#7a849a">z = 2.85 (collision)</text>
+  <text x="720" y="415" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#7a849a">2.85 / 2.85</text>
+
+  <!-- v4 SILVER WHITE -->
+  <rect x="870" y="90" width="240" height="400" rx="10" fill="url(#panel)" stroke="#e8ecf4" stroke-width="1.5"/>
+  <text x="990" y="118" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#e8ecf4">SILVER WHITE</text>
+  <rect x="940" y="105" width="100" height="254" fill="#2e3542" stroke="#e8ecf4" stroke-width="2"/>
+  <rect x="940" y="105" width="100" height="12" fill="#e8ecf4" opacity="0.4"/>
+  <text x="990" y="260" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#b8c2d4">tall tower</text>
+  <text x="990" y="395" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="12" fill="#7a849a">z = 8.2 (collision)</text>
+  <text x="990" y="415" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#7a849a">8.2 / 8.2</text>
+
+  <!-- footprint note -->
+  <text x="600" y="502" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="11" fill="#5a6478">footprint: 45 x 45 units (2.25 x 2.25 world units, SetModelScale 2.25/45) — same for all 4 variants</text>
+</svg>

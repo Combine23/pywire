@@ -47,16 +47,17 @@ local function spawnVariant(variant)
     net.WriteString(variant)
     net.SendToServer()
 end
-local function card(parent,model,title,description,spawnFn)
+local function card(parent,model,title,description,spawnFn,accent)
+    local a=accent or Color(75,218,232)
     local box=vgui.Create("DPanel",parent)
     box:DockPadding(10,8,10,10)
     box.Paint=function(_,w,h)
         draw.RoundedBox(8,0,0,w,h,panel)
         surface.SetDrawColor(62,104,122)
         surface.DrawOutlinedRect(0,0,w,h)
-        draw.RoundedBox(6,10,0,w-20,4,accentDeep)
+        draw.RoundedBox(6,10,0,w-20,4,a)
     end
-    local name=label(box,title,"PyWire.QNum",accent)
+    local name=label(box,title,"PyWire.QNum",a)
     name:Dock(TOP) name:SetTall(30)
     local mdl=vgui.Create("DModelPanel",box)
     mdl:Dock(TOP) mdl:SetTall(148)
@@ -93,14 +94,14 @@ local function openTab()
     local function variantSpec(key)
         local v=PYWIRE.VARIANTS[key]
         if not v then return nil end
-        return {model=v.model, title=v.title, desc=v.desc, fn=function() spawnVariant(key) end}
+        return {model=v.model, title=v.title, desc=v.desc, accent=v.accent, fn=function() spawnVariant(key) end}
     end
     local function cardRow(parent, left, right)
         local r=vgui.Create("DPanel",parent)
         r:Dock(TOP) r:SetTall(238) r:DockMargin(0,0,0,8)
         r.Paint=function() end
-        local a=card(r,left.model,left.title,left.desc,left.fn)
-        local b=card(r,right.model,right.title,right.desc,right.fn)
+        local a=card(r,left.model,left.title,left.desc,left.fn,left.accent)
+        local b=card(r,right.model,right.title,right.desc,right.fn,right.accent)
         a:Dock(LEFT) a:DockMargin(0,0,8,0) b:Dock(FILL)
         r.PerformLayout=function(self) a:SetWide(math.max(180,(self:GetWide()-8)/2)) end
         return r
