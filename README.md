@@ -68,7 +68,7 @@ addon/
   lua/pywire/sv_engine.lua        — server: spawn, actions, delete chip, bridge handshake
   lua/pywire/sv_pylang.lua        — restricted Python-AST interpreter (no Lua codegen)
   lua/pywire/sv_visual.lua        — removal / drawing of objects on the chip
-  models/pywire/                   — 6 .mdl (chip + v1-v4 + display) + .phy/.vvd/.vtx
+  models/pywire/                   — 6 .mdl (chip + v1-v4 + display) + .phy/.vvd/.dx80.vtx/.dx90.vtx
   materials/models/pywire/         — 9 base vmt + 4 variants x 9
 ```
 
