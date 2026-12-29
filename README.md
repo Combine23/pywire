@@ -6,14 +6,16 @@ PyWire 2.0 turns Garry's Mod into an interactive Python lab: the Python code run
 
 ## Chips
 
-4 chassis variants — one geometry, four color sets:
+4 chassis variants — four distinct geometries, four color sets:
 
 | Variant | Chassis | Accent |
 |---------|---------|--------|
-| **CYAN CORE** (v1) | dark navy | cyan glow |
-| **AMBER VAULT** (v2) | bronze | amber glow |
-| **GOLD EDGE** (v3) | gold | teal glow |
-| **SILVER WHITE** (v4) | light silver | cyan glow |
+| **CYAN CORE** (v1) | standard chip (45x45, 6.2 z) | cyan glow |
+| **AMBER VAULT** (v2) | low, wide vault (45x45, 3.55 z) | amber glow |
+| **GOLD EDGE** (v3) | thin plaque (45x45, 2.85 z) | teal glow |
+| **SILVER WHITE** (v4) | tall tower (45x45, 8.2 z) | cyan glow |
+
+All four variants share the same 45 x 45 footprint (2.25 x 2.25 world units at `SetModelScale(2.25/45)`) but have genuinely different silhouettes — different heights, board placement and tower fins — and different physics collision heights.
 
 Each chip is a **2.25 x 2.25 world-unit square** (45 x 45 .smd units at `SetModelScale(2.25/45)`). Spawns at the cursor with a physics body (`SOLID_VPHYSICS`, mass 15).
 
