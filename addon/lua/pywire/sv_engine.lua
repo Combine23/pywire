@@ -470,6 +470,17 @@ net.Receive("pywire_spawn_variant", function(len, ply)
     P.SpawnChip(ply, tr, "pywire_chip", variant)
 end)
 
+net.Receive("pywire_delete_chip", function(len, ply)
+    if not P.Allowed(ply) then return end
+    if RealTime() < (ply.PWNextDelete or 0) then return end
+    ply.PWNextDelete = RealTime() + 0.3
+    local ent = net.ReadEntity()
+    if not P.CanEdit(ply, ent) then return end
+    local owner = ent:GetChipOwner()
+    ent:Remove()
+    if IsValid(owner) then P.Notice(owner, "Python chip deleted.") end
+end)
+
 net.Receive("pywire_action", function(len, ply)
     if len > 250000 or not P.Allowed(ply) then return end
     if RealTime() < (ply.PWNextAction or 0) then return end

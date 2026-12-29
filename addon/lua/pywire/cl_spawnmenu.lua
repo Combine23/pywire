@@ -36,6 +36,12 @@ local function requestEditor(ent)
     net.WriteEntity(IsValid(ent) and ent or NULL)
     net.SendToServer()
 end
+local function deleteChip(ent)
+    if not IsValid(ent) then return end
+    net.Start("pywire_delete_chip")
+    net.WriteEntity(ent)
+    net.SendToServer()
+end
 local function spawnVariant(variant)
     net.Start("pywire_spawn_variant")
     net.WriteString(variant)
@@ -141,8 +147,16 @@ local function openTab()
         end
     end
     list.DoDoubleClick=function(_,_,line) requestEditor(line.PWChip) end
+    list.DoLeftClick=function(_,_,line) if IsValid(line) then list:SetSelected(line) end end
     local row=button(scroll,"REFRESH / DOUBLE CLICK TO EDIT",refresh,32)
     row:Dock(TOP) row:DockMargin(0,7,0,0)
+    local deleteRow=vgui.Create("DPanel",scroll)
+    deleteRow:Dock(TOP) deleteRow:SetTall(36) deleteRow:DockMargin(0,4,0,0) deleteRow.Paint=function() end
+    local deleteBtn=button(deleteRow,"DELETE SELECTED CHIP",function()
+        local line=list:GetSelected()
+        if IsValid(line) and IsValid(line.PWChip) then deleteChip(line.PWChip) refresh() end
+    end,32)
+    deleteBtn:Dock(FILL)
     refresh()
     return root
 end
