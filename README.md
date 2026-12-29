@@ -41,17 +41,24 @@ A portable CPython runtime (Python 3.12) ships inside `PyWire_2.0/runtime/`. If 
 
 ## Examples
 
-9 Python files in `examples/`, 6 wired into the editor picker (`addon/lua/autorun/pywire.lua`):
+12 Python files in `examples/`, 14 wired into the editor picker (`addon/lua/autorun/pywire.lua`) — 8 inline + 6 appended via `table.insert`:
 
 | Example | What it does |
 |---------|--------------|
+| Pulse generator | continuous pulse from built-in A port |
+| Persistent counter | increments on each positive A input |
+| Wire logic controller | pulse-outs on wire-edge |
+| Physics - hop (own chip) | physics hop on wire-edge |
+| Position sensor | reports world-position via wire |
+| Notification banner (pulse) | pulser banner above EGP |
+| Chip showcase (4 silhouettes) | 4 holograms, one per silhouette — for visual check |
+| Variant picker (selection) | 4 silhouettes, A port cycles selection, output Selection/Variant |
 | Core 2.0 / Holograms + EGP | holograms + 2D EGP panel + 4 wire ports |
 | Rubik's cube 3x3 | rotating holographic 3x3 cube |
 | Custom Wire ports | custom A/B/C/D ports with logging |
 | Managed prop / Entity control | spawn and control entities (target/freeze/force) |
 | Linked prop / Wire target | attach a prop to the chip via wire |
 | EGP dashboard | 512x512 EGP dashboard |
-| Counter / Pulse / Wire logic / Core showcase | small demos |
 
 ## Architecture
 
