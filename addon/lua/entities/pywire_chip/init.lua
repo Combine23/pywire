@@ -10,10 +10,10 @@ function ENT:Initialize()
     end
     PYWIRE.pendingChipVariant = nil
     self:SetModel(util.IsValidModel(model) and model or "models/props_lab/reciever01b.mdl")
-    -- Chip footprint target: 0.25 world units per side (square; 0.25 / 45 units across).
+    -- Chip footprint target: 1.5 world units per side (square; 1.5 / 45 units across).
     -- SetModelScale accepts only one number (uniform); the chip is 45 x 45 units,
-    -- so a uniform scale of 0.25/45 gives exactly 0.25 x 0.25.
-    self:SetModelScale(0.25/45)
+    -- so a uniform scale of 1.5/45 gives exactly 1.5 x 1.5.
+    self:SetModelScale(1.5/45)
     self:PhysicsInit(SOLID_VPHYSICS)
     self:SetMoveType(MOVETYPE_VPHYSICS)
     self:SetSolid(SOLID_VPHYSICS)
