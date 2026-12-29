@@ -1,0 +1,259 @@
+PYWIRE = PYWIRE or {}
+PYWIRE.VERSION = 2
+PYWIRE.CLASS = "pywire_chip"
+PYWIRE.MAX_SOURCE = 24000
+PYWIRE.PORTS = {"A", "B", "C", "D"}
+PYWIRE.VARIANTS = {
+    v1 = { model = "models/pywire/python_chip_v1.mdl", title = "CYAN CORE", desc = "Dark chassis with cyan accents." },
+    v2 = { model = "models/pywire/python_chip_v2.mdl", title = "AMBER VAULT", desc = "Bronze chassis with amber glow." },
+    v3 = { model = "models/pywire/python_chip_v3.mdl", title = "GOLD EDGE", desc = "Gold chassis with teal accent." },
+    v4 = { model = "models/pywire/python_chip_v4.mdl", title = "SILVER WHITE", desc = "Light silver body with cyan glow." },
+}
+PYWIRE.DEFAULT_CODE = [=[# PyWire / Python 3
+# A controls the pulse speed; B is doubled.
+import math
+
+def on_start(ctx):
+    ctx.state["phase"] = 0.0
+    print("PyWire online")
+
+def on_tick(ctx):
+    speed = max(0.5, abs(ctx.input("A")))
+    phase = ctx.state.get("phase", 0.0) + ctx.dt * speed
+    ctx.state["phase"] = phase
+    pulse = (math.sin(phase) + 1.0) * 0.5
+    ctx.output("A", pulse * 100)
+    ctx.output("B", ctx.input("B") * 2)
+    ctx.color(35, int(90 + 165 * pulse), 255)
+    ctx.text(f"Pulse: {pulse:.2f}")
+]=]
+
+PYWIRE.EXAMPLES = {
+    { name = "Pulse generator", code = PYWIRE.DEFAULT_CODE },
+    { name = "Persistent counter", code = [=[
+def on_start(ctx):
+    ctx.state["count"] = 0
+    print("Counter started")
+
+def on_tick(ctx):
+    ctx.state["count"] += 1
+    count = ctx.state["count"]
+    ctx.output("A", count)
+    ctx.text(f"Counter: {count}")
+    if count % 10 == 0:
+        print("Count", count)
+]=] },
+    { name = "Wire logic controller", code = [=[
+def on_tick(ctx):
+    a = ctx.input("A")
+    b = ctx.input("B")
+    enabled = ctx.input("C") > 0
+    result = (a + b) if enabled else 0
+    ctx.output("A", result)
+    ctx.output("B", 1 if result > 10 else 0)
+    ctx.output("C", min(100, max(0, result)))
+    ctx.output("D", a - b)
+    ctx.text(f"A+B: {result:.1f}")
+    ctx.color(60, 230, 130) if enabled else ctx.color(230, 70, 75)
+]=] },
+    { name = "Physics - hop (own chip)", code = [=[
+# Unfreeze the chip with the physgun.
+# Wire A > 0 to gently push the chip upward.
+def on_tick(ctx):
+    if ctx.input("A") > 0:
+        ctx.force(0, 0, 800)
+        ctx.color(255, 160, 70)
+        ctx.text("THRUST")
+    else:
+        ctx.color(45, 180, 240)
+        ctx.text("READY")
+]=] },
+    { name = "Position sensor", code = [=[
+def on_tick(ctx):
+    x, y, z = ctx.position
+    ctx.output("A", x)
+    ctx.output("B", y)
+    ctx.output("C", z)
+    ctx.output("D", ctx.velocity[2])
+    ctx.text(f"Z: {z:.1f}")
+]=] },
+}
+
+local pulse=PYWIRE.DEFAULT_CODE
+PYWIRE.DEFAULT_CODE=[=[# PYTHON CORE / visual showcase
+import math
+
+def on_start(ctx):
+    ctx.wire_ports(["Speed"], ["Pulse", "Height"])
+    ctx.state["phase"] = 0.0
+    ctx.egp_clear()
+    print("PYTHON CORE 2.0 / ONLINE")
+
+def on_tick(ctx):
+    speed = max(0.8, abs(ctx.input("Speed")))
+    t = ctx.state.get("phase", 0) + ctx.dt * speed
+    ctx.state["phase"] = t
+    pulse = (math.sin(t) + 1) / 2
+    ctx.output("Pulse", pulse * 100)
+    ctx.output("Height", ctx.position[2])
+    ctx.output("A", pulse * 100)
+    ctx.text(f"CORE ONLINE | {ctx.tick}")
+
+    # A non-solid, animated 3D holo array.
+    ctx.holo(1, "sphere", (0, 0, 38), 1.4,
+             (70, 215, 255, 210))
+    for i in range(6):
+        a = t + i * math.tau / 6
+        pos = (math.cos(a)*30, math.sin(a)*30, 38 + math.sin(a*2)*7)
+        ctx.holo(i+2, "cube", pos, (0.38,0.38,0.38),
+                 (255, 184, 64, 225), (a*30, a*50, 0))
+
+    # EGP objects; preview in Studio or link an EGP / Python Display.
+    ctx.egp_box(1, 256, 256, 512, 512, (12, 23, 38))
+    ctx.egp_text(2, "PYTHON / CORE 2.0", 25, 30, 30, (92, 226, 245))
+    ctx.egp_line(3, 25, 78, 487, 78, (66, 158, 195), 2)
+    ctx.egp_text(4, f"TICK  {ctx.tick}", 25, 110, 24)
+    ctx.egp_text(5, f"PULSE  {pulse*100:.1f}%", 25, 158, 25, (255, 186, 73))
+    ctx.egp_box(6, 256, 224, 450, 28, (33, 49, 65))
+    ctx.egp_box(7, 31 + 225*pulse, 224, 450*pulse, 28, (45, 213, 189))
+    ctx.egp_circle(8, 256+math.cos(t)*90, 355+math.sin(t)*65, 34, 34, (255, 186, 73))
+    ctx.egp_circle(9, 256, 355, 48, 48, (62, 209, 242))
+]=]
+table.insert(PYWIRE.EXAMPLES,1,{name="Core 2.0 / Holograms + EGP",code=PYWIRE.DEFAULT_CODE})
+table.insert(PYWIRE.EXAMPLES,{name="Custom Wire ports",code=[=[
+def on_start(ctx):
+    ctx.wire_ports(["Speed","Enable"], ["Result","Active"])
+    print("Custom ports ready")
+
+def on_input(ctx):
+    print("Changed:", ctx.changed_inputs)
+
+def on_tick(ctx):
+    active = ctx.input("Enable") > 0
+    ctx.output("Result", ctx.input("Speed") * 10 if active else 0)
+    ctx.output("Active", 1 if active else 0)
+]=]})
+table.insert(PYWIRE.EXAMPLES,{name="Managed prop / Entity control",code=[=[
+import math
+
+def on_start(ctx):
+    ctx.ent_spawn("rotor", "crate", (60, 0, 45), frozen=True)
+    ctx.state["angle"] = 0
+
+def on_tick(ctx):
+    a = ctx.state["angle"] + ctx.dt * 45
+    ctx.state["angle"] = a
+    ctx.ent_angles("rotor", (0,a,0))
+    ctx.ent_color("rotor", (60,210,240))
+    if ctx.entity("rotor")["valid"]:
+        print("Rotor entity:", ctx.entity("rotor")["id"])
+]=]})
+table.insert(PYWIRE.EXAMPLES,{name="Linked prop / Wire target",code=[=[
+def on_tick(ctx):
+    target = ctx.entity("target")
+    if target["valid"]:
+        pos = target["position"]
+        ctx.output("A", pos[0])
+        ctx.output("B", pos[1])
+        ctx.output("C", pos[2])
+        ctx.ent_color("target", (70,210,255))
+        ctx.text(f"TARGET #{target['id']}")
+    else:
+        ctx.text("LINK A PROP WITH TOOL")
+]=]})
+table.insert(PYWIRE.EXAMPLES,{name="EGP dashboard",code=[=[
+def on_tick(ctx):
+    v = min(100, max(0, ctx.input("A")))
+    ctx.egp_box(1,256,256,512,512,(9,18,30))
+    ctx.egp_text(2,"PYWIRE // TELEMETRY",24,25,29,(65,217,238))
+    ctx.egp_text(3,f"INPUT A: {v:.2f}",24,110,34)
+    ctx.egp_box(4,256,230,460,46,(38,54,78))
+    ctx.egp_box(5,26+2.3*v,230,4.6*v,46,(62,222,160))
+    ctx.egp_text(6,"512 x 512 / LIVE",24,450,21,(130,160,185))
+]=]})
+
+table.insert(PYWIRE.EXAMPLES,2,{name="Rubik's cube 3x3 (holos)",code=[=[
+import math
+
+FACES = [
+    ("up",    "z",  1, (242, 238, 231)),   # white
+    ("down",  "z", -1, (255, 207,  63)),   # yellow
+    ("front", "y",  1, ( 46, 208, 114)),   # green
+    ("back",  "y", -1, (245, 138,  43)),   # orange
+    ("right", "x",  1, (215,  49,  62)),   # red
+    ("left",  "x", -1, ( 47, 122, 224)),   # blue
+]
+
+CENTER = (0.0, 0.0, 56.0)
+U = 11.0
+STICKER = 9.9
+THICK = 1.5
+HALF = 1.5 * U
+
+def rotz(x, y, theta):
+    c, s = math.cos(theta), math.sin(theta)
+    return x * c - y * s, x * s + y * c
+
+def on_start(ctx):
+    ctx.state["phase"] = 0.0
+    ctx.egp_clear()
+    print("Rubik's cube 3x3 example loaded")
+    ctx.text("RUBIK / 3x3")
+
+def on_tick(ctx):
+    phase = ctx.state.get("phase", 0.0) + ctx.dt
+    ctx.state["phase"] = phase
+    theta = phase * 0.35
+    deg = math.degrees(theta)
+
+    ctx.holo(1, "cube", CENTER, (30, 30, 30), (20, 22, 28, 235), (0, deg, 0))
+    idx = 2
+    for key, axis, sign, color in FACES:
+        r, g, b = color
+        for i in (-1, 0, 1):
+            for j in (-1, 0, 1):
+                if axis == "z":
+                    p = (i * U, j * U, sign * HALF)
+                    scale = (STICKER, STICKER, THICK)
+                elif axis == "y":
+                    p = (i * U, sign * HALF, j * U)
+                    scale = (STICKER, THICK, STICKER)
+                else:
+                    p = (sign * HALF, i * U, j * U)
+                    scale = (THICK, STICKER, STICKER)
+                x, y = rotz(p[0], p[1], theta)
+                pos = (CENTER[0] + x, CENTER[1] + y, CENTER[2] + p[2])
+                ctx.holo(idx, "cube", pos, scale, (r, g, b, 255), (0, deg, 0))
+                idx += 1
+
+    ctx.color(80, 210, 255)
+    ctx.text(f"RUBIK 3x3  |  #{ctx.tick}")
+]=]})
+
+if SERVER then
+    AddCSLuaFile()
+    AddCSLuaFile("pywire/cl_editor.lua")
+    AddCSLuaFile("pywire/cl_visual.lua")
+    AddCSLuaFile("pywire/cl_studio_html.lua")
+    AddCSLuaFile("pywire/cl_studio.lua")
+    AddCSLuaFile("pywire/cl_spawnmenu.lua")
+    for _,name in ipairs({"python_chip","python_chip_v1","python_chip_v2","python_chip_v3","python_chip_v4","python_display"}) do
+        for _,ext in ipairs({".mdl",".vvd",".phy",".dx90.vtx",".dx80.vtx"}) do resource.AddFile("models/pywire/"..name..ext) end
+    end
+    for _,name in ipairs({"chassis","bezel","board","ceramic","gold","cyan","amber","glass","white"}) do
+        resource.AddFile("materials/models/pywire/"..name..".vmt")
+    end
+    for _,variant in ipairs({"v1","v2","v3","v4"}) do
+        for _,name in ipairs({"chassis","bezel","board","ceramic","gold","cyan","amber","glass","white"}) do
+            resource.AddFile("materials/models/pywire/"..variant.."/"..name..".vmt")
+        end
+    end
+    include("pywire/sv_visual.lua")
+    include("pywire/sv_engine.lua")
+else
+    include("pywire/cl_editor.lua")
+    include("pywire/cl_visual.lua")
+    include("pywire/cl_studio_html.lua")
+    include("pywire/cl_studio.lua")
+    include("pywire/cl_spawnmenu.lua")
+end

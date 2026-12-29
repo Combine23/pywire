@@ -1,0 +1,6 @@
+"UnlitGeneric"
+{
+ "$basetexture" "models/debug/debugwhite"
+ "$color" "[1.000 0.550 0.100]"
+ "$model" "1"
+}

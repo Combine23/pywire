@@ -1,0 +1,11 @@
+AddCSLuaFile("shared.lua")
+AddCSLuaFile("cl_init.lua")
+include("shared.lua")
+function ENT:Initialize()
+    self:SetMoveType(MOVETYPE_NONE)
+    self:SetSolid(SOLID_NONE)
+    self:SetNotSolid(true)
+    self:SetRenderMode(RENDERMODE_TRANSCOLOR)
+    self:DrawShadow(false)
+    self:SetHoloScale(Vector(1,1,1))
+end
