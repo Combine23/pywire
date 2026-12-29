@@ -76,7 +76,7 @@ function P.SpawnChip(ply, tr, class, variant)
     local ent = ents.Create(P.CLASS)
     P.pendingChipVariant = nil
     if not IsValid(ent) then return end
-    ent:SetPos(tr.HitPos + tr.HitNormal * 0.6)
+    ent:SetPos(tr.HitPos + tr.HitNormal * 1.2)
     ent:SetAngles(Angle(0, ply:EyeAngles().y, 0))
     ent:SetChipOwner(ply)
     ent:SetCreator(ply)

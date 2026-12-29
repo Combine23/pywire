@@ -101,14 +101,14 @@ def glyphs(mesh,word,x,y,scale,z,mat):
 
 def chip():
     m=Mesh()
-    m.box("chassis",0,0,45,34,-3,1.5,3)
-    m.box("gold",0,0,43.6,32.6,1.3,1.9,2.8)
-    m.box("bezel",0,0,42.6,31.6,1.9,3.1,2.6)
-    m.box("board",0,0,39,28.2,3.1,3.6,2)
+    m.box("chassis",0,0,45,45,-3,1.5,3)
+    m.box("gold",0,0,43.6,43.6,1.3,1.9,2.8)
+    m.box("bezel",0,0,42.6,42.6,1.9,3.1,2.6)
+    m.box("board",0,0,39,39,3.1,3.6,2)
     # central processor package, ceramic, luminous edge and cold plate
-    m.box("ceramic",0,0,23,16,3.6,5.0,1.1)
-    m.box("cyan",0,0,22.5,15.5,5,5.2,1)
-    m.box("glass",0,0,21.3,14.3,5.2,6.1,.9)
+    m.box("ceramic",0,0,23,21,3.6,5.0,1.1)
+    m.box("cyan",0,0,22.5,20.5,5,5.2,1)
+    m.box("glass",0,0,21.3,19,5.2,6.1,.9)
     glyphs(m,"PYTHON",-8.9,3.4,.51,6.1,"white")
     glyphs(m,"2.0",-2.8,-1.2,.38,6.1,"amber")
     # gold contact fingers and etched signal paths
@@ -159,7 +159,7 @@ def display():
 
 def build():
     materials()
-    for name,mesh,w,h,z0,z1 in (("python_chip",chip(),45,34,-3,6.2),("python_display",display(),37,37,-2.5,7.7)):
+    for name,mesh,w,h,z0,z1 in (("python_chip",chip(),45,45,-3,6.2),("python_display",display(),37,37,-2.5,7.7)):
         mesh.write(HERE/(name+".smd"))
         col=Mesh()
         col.box("chassis",0,0,w,h,z0,z1,2.8)
