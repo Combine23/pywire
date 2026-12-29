@@ -52,7 +52,7 @@ A portable CPython runtime (Python 3.12) ships inside `PyWire_2.0/runtime/`. If 
 
 ## Examples
 
-13 Python files in `examples/`, 15 wired into the editor picker (`addon/lua/autorun/pywire.lua`) — 9 inline + 6 appended via `table.insert`:
+14 Python files in `examples/`, 16 wired into the editor picker (`addon/lua/autorun/pywire.lua`) — 9 inline + 7 appended via `table.insert`:
 
 **How they are wired.** The `examples/*.py` files in this repository are standalone reference files. They are **not** loaded from disk by the game — the in-game picker executes the `code = [=[...]=]` inline block embedded in `addon/lua/autorun/pywire.lua` (for in-game single-file simplicity). The `.py` files are used by the pytest suite (`tests/`) and for bridge smoke-testing. To add an example: write the `.py` (verify via bridge) and mirror the same code inline in `autorun.lua` — see `CONTRIBUTING.md`.
 
@@ -73,6 +73,7 @@ A portable CPython runtime (Python 3.12) ships inside `PyWire_2.0/runtime/`. If 
 | Managed prop / Entity control | spawn and control entities (target/freeze/force) |
 | Linked prop / Wire target | attach a prop to the chip via wire |
 | EGP dashboard | 512x512 EGP dashboard |
+| Chess (bot, 3x3) | human = white vs minimax black bot; EGP board + 4 buttons (A/B cycle, C confirm, D reset) |
 
 ## Architecture
 

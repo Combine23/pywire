@@ -14,6 +14,7 @@ sys.path.insert(0, str(BRIDGE))
 import pywire_bridge  # noqa: E402
 
 EXAMPLES = [
+    "chess.py",
     "core_showcase.py",
     "counter.py",
     "composition.py",

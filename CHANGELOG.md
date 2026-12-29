@@ -18,7 +18,15 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - **Showcase example** (`examples/showcase.py`) — 4 holograms, one per silhouette, with distinct colors and animation rhythms. Verified via bridge.
 - **Variant picker (selection) example** (`examples/selection.py`) — 4 silhouettes, A port cycles the selection, output ports `Selection` / `Variant`. Verified via bridge.
 - **Notification banner example** (`examples/notification.py`) — pulsing banner above EGP. Verified via bridge.
+- **Chess bot example** (`examples/chess.py`) — chess 3x3 vs minimax bot (alpha-beta, depth 2 / node budget 40). Human = white, bot = black. EGP board + 4 physical buttons (A/B cycle move, C confirm, D reset). Legal moves, check/checkmate, stalemate, en passant, promotion, 50-move rule. Verified via bridge (full game flow: START → human move → bot replies → turn returns to white).
 - **README.md** — installation, usage, architecture, current example list, honest limitations.
+
+### Notable limitations (honest)
+
+- **No castling** in the chess example — it was cut to fit the bridge's 4000-AST-node / 150k-instruction limits. Regular pawn/king/queen/rook/bishop/knight moves, en passant and promotion work, but castling rights are not implemented (kings and rooks still move normally, just without the castle move).
+- **No repetition/threefold-repetition draw** in the chess example — only mate/stalemate/50-move-rule are detected.
+- **Shallow search** — due to the per-execution instruction budget, the bot searches only one half-ply (depth 2) with a hard node budget of 40, not a full 4-5-ply strong engine. See `examples/chess.py` header.
+- **In-clip studio UI** — the in-game EXAMPLES picker loads `examples/chess.py` as an inline block (same code, verified via ast.parse + bridge).
 
 ### Changed
 

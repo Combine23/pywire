@@ -1,4 +1,4 @@
-"""PyWire Core 2.0 — smoke tests for the 13 examples in examples/.
+"""PyWire Core 2.0 — smoke tests for the 14 examples in examples/.
 
 Run via `pytest tests/` (requires pytest, e.g. via `pip install pytest`).
 Bridge tests are skipped gracefully when PyWire_2.0/bridge is not available
@@ -16,6 +16,7 @@ if BRIDGE_DIR.exists():
     sys.path.insert(0, str(BRIDGE_DIR))
 
 EXAMPLES = [
+    "chess.py",
     "core_showcase.py",
     "counter.py",
     "composition.py",
