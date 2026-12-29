@@ -94,6 +94,25 @@ def on_tick(ctx):
     ctx.color(40 + int(200 * pulse), 200, 240)
     ctx.text(f"NOTIFY  |  #{ctx.tick}")
 ]=] },
+    { name = "Chip showcase (4 silhouettes)", code = [=[
+import math
+
+def on_start(ctx):
+    ctx.state["phase"] = 0.0
+    ctx.egp_clear()
+    print("Chip showcase loaded")
+
+def on_tick(ctx):
+    phase = ctx.state.get("phase", 0.0) + ctx.dt
+    ctx.state["phase"] = phase
+    ctx.holo(1, "cube", (-38, 0, 35), (16, 16, 10), (30, 210, 240, 225), (0, math.sin(phase * 1.8) * 18, 0))
+    ctx.holo(2, "cube", (-13, 0, 32), (24, 24, 6), (255, 175, 80, 230), (0, math.sin(phase * 2.6) * 22, 0))
+    ctx.holo(3, "cube", (13, 0, 34), (22, 22, 4), (230, 220, 110, 225), (0, math.sin(phase * 3.4) * 25, 0))
+    ctx.holo(4, "cube", (38, 0, 38), (14, 14, 22), (235, 245, 255, 235), (0, math.sin(phase * 4.2) * 28, 0))
+    pulse = (math.sin(phase * 3.0) + 1.0) * 0.5
+    ctx.color(40 + int(180 * pulse), 200, 240)
+    ctx.text(f"SHOWCASE  |  #{ctx.tick}")
+]=] },
 }
 
 local pulse=PYWIRE.DEFAULT_CODE
